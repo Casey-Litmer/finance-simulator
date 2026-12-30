@@ -1,7 +1,7 @@
 import { UUID } from "crypto";
 import { useEffect, useMemo, useState } from "react";
 import Plot from 'react-plotly.js';
-import { PlotData, Shape } from "plotly.js";
+import { ScatterData, Shape } from "plotly.js";
 import { useTheme } from "@mui/material";
 import { useMenu, useSim, useWindow } from 'src/contexts';
 import { formatDatetime } from "src/utils";
@@ -83,7 +83,7 @@ export const SimPlot = () => {
             hovertemplate: labels,
             mode: 'lines',
             line: { width: 2, simplify: true, ...lineStyle },
-          } as PlotData;
+          } as ScatterData;
         }
       );
 
@@ -132,7 +132,7 @@ export const SimPlot = () => {
           line: marker.display.line,
           hovertemplate: label,
           showlegend: false
-        } as PlotData
+        } as ScatterData
       };
     });
 
@@ -197,7 +197,7 @@ export const SimPlot = () => {
               line: { color: 'red' },
               hovertemplate: `Account: ${accountName}<br>Events: ${traceString}`,
               showlegend: false
-            } as PlotData
+            } as ScatterData
           });
         };
       };
