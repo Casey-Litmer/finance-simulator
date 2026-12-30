@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { HslStringColorPicker } from "react-colorful";
 import { Popover } from '@mui/material';
 import SquareIcon from '@mui/icons-material/Square';
-import { Color, ScatterLine } from 'plotly.js';
+import { Color, ScatterData } from 'plotly.js';
 import { UtilityButton } from '../buttons';
 
-
+type ScatterLine = NonNullable<ScatterData['line']>;
 
 const dashes = [
   <option key={0} value={"solid"}>_____</option>,

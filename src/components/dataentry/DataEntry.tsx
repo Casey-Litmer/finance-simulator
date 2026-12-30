@@ -1,7 +1,7 @@
 import React, { CSSProperties, ReactNode } from 'react';
+import { Control, Controller, FieldErrors, FieldValues, UseFormRegisterReturn } from 'react-hook-form';
 import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
-import { Control, Controller, FieldErrors, FieldValues, UseFormRegisterReturn } from 'react-hook-form';
 import { convertTime, DateFloat } from 'src/utils';
 
 
@@ -32,9 +32,8 @@ export function DateSelector(props: DateSelectorProps) {
   //=================================================================================
   return (
     <Controller
-      name='Date'
+      name={register!.name}
       control={control}
-      {...register}
       render={({ field }) => <>
         <DatePicker
           className='DateSelector DataEntry'
@@ -89,9 +88,8 @@ export function DropdownSelect(props: DropdownSelectProps) {
   //=================================================================================
   return (
     <Controller
-      name='Dropdown'
+      name={register!.name}
       control={control}
-      {...register}
       render={({ field }) => <>
         <select
           multiple={multiple}
@@ -163,9 +161,8 @@ export function InputField(props: InputFieldProps) {
   //=================================================================================
   return (
     <Controller
-      name='Input'
+      name={register!.name}
       control={control}
-      {...register}
       render={({ field }) => <>
         <input
           className={`DataEntry ${className ?? ''}`}

@@ -100,7 +100,7 @@ export const _deleteEvent = (eventId: UUID, saveState: SaveState) => {
         saveState.accounts[accId].eventIds = accountEventIds.filter((evId) => evId !== eventId);
     });
     // Remove eventId from associated group
-    if (event.eventGroupId) {
+    if (event.eventGroupId !== NULL_GROUP_ID) {
         const groupEventIds = saveState.groups[event.eventGroupId].eventIds;
         saveState.groups[event.eventGroupId].eventIds = groupEventIds.filter((evId) => evId !== eventId);
     };
