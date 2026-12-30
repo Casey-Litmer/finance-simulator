@@ -94,10 +94,17 @@ export const _deleteAccount = (accountId: UUID, saveState: SaveState) => {
 /**Deletes an event and removes it from all linked accounts*/
 export const _deleteEvent = (eventId: UUID, saveState: SaveState) => {
     const event = saveState.events[eventId];
-    event.accountIds.forEach((accId) => { // Remove eventId in each linked account
+    // Remove eventId in each linked account
+    event.accountIds.forEach((accId) => { 
         const accountEventIds = saveState.accounts[accId].eventIds;
         saveState.accounts[accId].eventIds = accountEventIds.filter((evId) => evId !== eventId);
     });
+    // Remove eventId from associated group
+    if (event.eventGroupId) {
+        const groupEventIds = saveState.groups[event.eventGroupId].eventIds;
+        saveState.groups[event.eventGroupId].eventIds = groupEventIds.filter((evId) => evId !== eventId);
+    };
+    // Remove breakpoints associated with eventId
     event.breakpointIds.forEach((bpId) => {
         delete saveState.breakpoints[bpId];
     });
